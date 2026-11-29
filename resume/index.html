@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이수한 이력서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+/* 레이아웃: A4 4장. 1장 = 한눈에 보는 요약(핵심 숫자·역량·타임라인·기술), 2장 = 경력·연구, 3장 = 프로젝트·학력, 4장 = 자기소개서 */
+:root{
+  --ink:#16213a; --sub:#55607a; --line:#d9dee8; --paper:#ffffff; --tint:#f3f5f9;
+  --navy:#1d3557; --accent:#e2672b; --accent-soft:#fdeee5; --blue-soft:#e6edf6;
+  --todo:#fff3b0;
+  --sans:'Noto Sans KR','Malgun Gothic',sans-serif; --mono:'IBM Plex Mono',Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+@page{size:A4;margin:0}
+html{background:#c9ced8}
+body{font-family:var(--sans);color:var(--ink);font-size:9.4pt;line-height:1.55;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;margin:10px auto;background:var(--paper);position:relative;overflow:hidden;padding:13mm 14mm 12mm}
+@media print{html{background:none}.page{margin:0;box-shadow:none;page-break-after:always}}
+@media screen{.page{box-shadow:0 4px 24px rgba(0,0,0,.18)}}
+.todo{background:var(--todo);padding:0 3px;border-radius:2px;color:#6b5200}
+h2{font-size:13pt;font-weight:900;color:var(--navy);display:flex;align-items:center;gap:8px;margin:0 0 7px}
+h2::before{content:"";width:5px;height:15px;background:var(--accent);border-radius:2px}
+h2 small{font-size:8.5pt;font-weight:500;color:var(--sub);margin-left:4px}
+.sec{margin-bottom:6.5mm}
+.foot{position:absolute;left:14mm;right:14mm;bottom:7mm;display:flex;justify-content:space-between;font-size:7.5pt;color:var(--sub);border-top:1px solid var(--line);padding-top:4px}
+
+/* 1장 머리 */
+.hero{background:var(--navy);color:#fff;margin:-13mm -14mm 7mm;padding:11mm 14mm 9mm;position:relative}
+.hero::after{content:"";position:absolute;right:0;top:0;width:58mm;height:100%;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5mm),repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 5mm)}
+.hero .role{font-family:var(--mono);font-size:8pt;letter-spacing:.14em;color:#ffb38a}
+.hero h1{font-size:27pt;font-weight:900;letter-spacing:-.02em;margin:3px 0 2px}
+.hero .tag{font-size:12.5pt;font-weight:700;max-width:128mm;line-height:1.45}
+.hero .tag em{font-style:normal;color:#ffb38a}
+.contact{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:9px;font-size:8.6pt;color:#d7deea;position:relative;z-index:1}
+.contact b{color:#fff;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0 0 8mm;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stats div{padding:9px 10px;border-right:1px solid var(--line)}
+.stats div:last-child{border-right:0}
+.stats b{display:block;font-family:var(--mono);font-size:17pt;color:var(--accent);line-height:1.1}
+.stats b small{font-size:9pt;color:var(--navy);margin-left:2px}
+.stats span{font-size:8pt;color:var(--sub)}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.card{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:#fff}
+.card .k{font-family:var(--mono);font-size:7.5pt;color:var(--accent);letter-spacing:.08em}
+.card h3{font-size:10.5pt;margin:1px 0 3px}
+.card p{font-size:8.6pt;color:#333c52}
+.card.hl{background:var(--accent-soft);border-color:#f3c3a6}
+
+/* 타임라인 */
+.tl{position:relative;margin-top:4px}
+.tl .axis{display:grid;grid-template-columns:repeat(12,1fr);font-family:var(--mono);font-size:7pt;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:2px}
+.tl .row{display:grid;grid-template-columns:repeat(12,1fr);align-items:center;height:19px;margin-top:4px}
+.bar{height:15px;border-radius:4px;font-size:7.6pt;color:#fff;padding:0 6px;display:flex;align-items:center;white-space:nowrap;overflow:hidden;font-weight:500}
+.b-res{background:#6f86a8}.b-edu{background:#9aa9c0}.b-scm{background:#3b5b86}.b-rd{background:var(--navy)}.b-dev{background:var(--accent)}
+
+/* 기술 */
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px}
+.sk{display:grid;grid-template-columns:30mm 1fr auto;align-items:center;gap:8px;font-size:8.6pt;padding:3px 0;border-bottom:1px dashed var(--line)}
+.sk .name{font-weight:700}
+.sk .tools{color:#3b4560;font-size:8pt}
+.dots{display:flex;gap:2px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line);display:block}
+.dots i.on{background:var(--accent)}
+.legend{font-size:7.5pt;color:var(--sub);margin-top:4px}
+
+/* 경력 */
+.job{display:grid;grid-template-columns:38mm 1fr;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0}
+.job .meta .co{font-size:12pt;font-weight:900;color:var(--navy)}
+.job .meta .pos{font-size:8.6pt;font-weight:700;margin-top:2px}
+.job .meta .per{font-family:var(--mono);font-size:7.8pt;color:var(--sub);margin-top:2px}
+.pill{display:inline-block;font-size:7.4pt;padding:1px 7px;border-radius:99px;background:var(--blue-soft);color:var(--navy);font-weight:700;margin-top:5px}
+.job .intro{font-size:8.4pt;color:var(--sub);margin-bottom:4px}
+.job .lead{font-weight:700;margin-bottom:3px}
+ul.ck{list-style:none}
+ul.ck li{position:relative;padding-left:13px;margin-bottom:2px;font-size:8.8pt}
+ul.ck li::before{content:"";position:absolute;left:1px;top:6px;width:6px;height:6px;border:2px solid var(--accent);border-radius:1px;transform:rotate(45deg)}
+ul.ck li b{color:var(--navy)}
+.bridge{margin-top:6px;background:var(--tint);border-radius:6px;padding:7px 10px;font-size:8.6pt}
+.bridge b{color:var(--accent)}
+
+/* 연구 표 */
+table{width:100%;border-collapse:collapse;font-size:8.2pt}
+th{background:var(--navy);color:#fff;font-weight:500;text-align:left;padding:4px 6px}
+td{padding:4px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+td.y{font-family:var(--mono);font-size:7.6pt;white-space:nowrap;color:var(--sub)}
+tr.key td{background:var(--accent-soft)}
+.org{font-weight:700;white-space:nowrap}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:8px}
+.trio .card h3{font-size:9.6pt}
+.flow{display:grid;grid-template-columns:auto 1fr;gap:1px 6px;font-size:8.2pt;margin-top:3px}
+.flow dt{font-weight:700;color:var(--accent)}
+.flow dd{color:#333c52}
+
+/* 프로젝트 */
+.proj{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:7px}
+.proj.feat{border:2px solid var(--accent)}
+.proj .top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.proj h3{font-size:11.5pt;color:var(--navy)}
+.proj .when{font-family:var(--mono);font-size:7.8pt;color:var(--sub);white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 6px}
+.chips span{font-size:7.4pt;padding:1px 7px;border-radius:4px;background:var(--tint);color:#3b4560;font-weight:500}
+.fix{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.fix div{background:var(--tint);border-radius:6px;padding:6px 7px;font-size:7.9pt}
+.fix b{display:block;color:var(--accent);font-size:8pt}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kv{display:grid;grid-template-columns:20mm 1fr;gap:3px 8px;font-size:8.6pt}
+.kv dt{color:var(--sub)}
+.kv dd b{color:var(--navy)}
+
+/* 자기소개서 */
+.essay{display:grid;grid-template-columns:34mm 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}
+.essay:first-of-type{border-top:0}
+.essay .q{font-family:var(--mono);font-size:7.6pt;color:var(--accent);letter-spacing:.06em}
+.essay .qt{font-size:11pt;font-weight:900;color:var(--navy);line-height:1.35;margin-top:2px}
+.essay p{font-size:9pt;margin-bottom:5px;text-align:justify}
+.essay p.hook{font-weight:700;font-size:9.6pt;color:var(--ink)}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.pros div{border-radius:8px;padding:8px 10px;font-size:8.7pt}
+.pros .p{background:var(--blue-soft)}.pros .m{background:var(--accent-soft)}
+.pros b{display:block;font-size:9.4pt;margin-bottom:2px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:4px}
+.steps div{padding:8px 10px;border-top:4px solid var(--navy);font-size:8.6pt;background:var(--tint)}
+.steps div:nth-child(2){border-color:#3b5b86}.steps div:nth-child(3){border-color:var(--accent)}
+.steps b{display:block;font-family:var(--mono);font-size:8pt;color:var(--sub)}
+.steps strong{display:block;font-size:9.4pt;color:var(--navy);margin:1px 0 2px}
+
+/* 작업물 갤러리 */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:auto;gap:7px}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.gal .ph{height:44mm;background:var(--tint);display:flex;align-items:center;justify-content:center}
+.gal .ph img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.gal figure.tall{grid-row:span 2}
+.gal figure.tall .ph{height:101mm}
+.gal figure.wide{grid-column:span 2}
+.gal figcaption{padding:5px 8px 6px;font-size:8pt;line-height:1.4}
+.gal figcaption b{display:block;color:var(--navy);font-size:8.6pt}
+.gal figcaption .tag{font-family:var(--mono);font-size:7pt;color:var(--accent);letter-spacing:.04em}
+.gal .note{grid-column:span 2;border-radius:8px;background:var(--navy);color:#fff;padding:12px 14px;font-size:8.8pt;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.gal .note b{color:#ffb38a;font-size:10pt}
+.gal .pat{grid-column:span 2;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:#fff;display:flex;flex-direction:column;gap:6px}
+.pat-h{display:flex;justify-content:space-between;align-items:baseline}
+.pat-h b{color:var(--navy);font-size:9.6pt}.pat-h span{font-family:var(--mono);font-size:7pt;color:var(--sub)}
+.pat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1}
+.pat-row figure{margin:0;display:flex;flex-direction:column}
+.pat-row .pi{height:36mm;background:var(--tint);border-radius:5px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pat-row .pi img{max-width:100%;max-height:100%;object-fit:contain}
+.pat-row figcaption{font-size:7.4pt;line-height:1.35;padding-top:3px;color:#333c52}
+.pat-row figcaption b{display:block;color:var(--navy);font-size:7.8pt}
+.pub dd{font-size:8.4pt}.pub dd.co{color:#333c52;font-size:8.2pt}
+
+.topbar{position:sticky;top:0;z-index:9;background:#16213a;color:#fff;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:10px 16px;font-size:10pt}
+.topbar a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:4px 14px}
+.topbar a:hover{background:rgba(255,255,255,.12)}
+@media print{.topbar{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><a href="../index.html">← 포트폴리오로 돌아가기</a><a href="suhan-lee-resume.pdf" download>PDF로 받기</a></div>
+
+<!-- ================= 1장: 한눈에 ================= -->
+<section class="page">
+  <header class="hero">
+    <div class="role">MECHANICAL DESIGN × PHYSICAL AI</div>
+    <h1>이수한</h1>
+    <p class="tag">실험 장치를 설계해 직접 만들던 연구원이,<br>이제 <em>ROS 2로 로봇을 움직이는 코드</em>까지 씁니다.</p>
+    <div class="contact">
+      <span><b>기계공학 석사</b> · 설계 실무 3년 11개월</span>
+      <span>✉ <b>magnetgit@gmail.com</b></span>
+      <span>포트폴리오 <b>magnetgit.github.io/portfolio/</b></span>
+      <span>GitHub <b>github.com/magnetgit</b></span>
+    </div>
+  </header>
+
+  <div class="stats">
+    <div><b>3.9<small>년</small></b><span>제품 설계·해석·조립 실무</span></div>
+    <div><b>6<small>건</small></b><span>국책·산학 연구과제 · 특허 3건</span></div>
+    <div><b>1.8<small>년</small></b><span>SCM 구매·발주·자재 실무</span></div>
+    <div><b>ROS 2</b><span>로봇 연동 팀 프로젝트 팀장</span></div>
+  </div>
+
+  <div class="sec">
+    <h2>핵심 역량</h2>
+    <div class="cards">
+      <div class="card hl"><div class="k">01 · DESIGN</div><h3>설계하고 해석하고 시제품까지</h3><p>혈액여과기·정수장치를 CATIA·NX로 설계하고 Simcenter 3D·Ansys로 검증해 시제품까지 만들었습니다. 의료기기 기업부설연구소 3년 11개월, 특허 2건 공동 발명.</p></div>
+      <div class="card"><div class="k">02 · BUILD & TEST</div><h3>장치를 만들고 실험으로 확인</h3><p>큐브위성 점화실험장치, 연소 실험장치를 설계·제작하고 측정·분석·보고서까지. 한국전력공사·한국연구재단 과제 참여.</p></div>
+      <div class="card"><div class="k">03 · ROBOT SOFTWARE</div><h3>장치를 소프트웨어로 움직이기</h3><p>ROS 2로 바퀴·로봇팔 서보·라이다·카메라를 제어하고 PC 제어 패널을 만들었습니다. Django 서비스 AWS 배포·운영 경험.</p></div>
+      <div class="card"><div class="k">04 · SUPPLY CHAIN</div><h3>설계가 양산으로 가는 흐름</h3><p>SCM본부 대리로 구매·발주·자재수령, ERP 재고 관리. 설계한 부품이 실제로 들어오고 생산되는 과정을 압니다.</p></div>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>걸어온 길 <small>2015 – 2026</small></h2>
+    <div class="tl">
+      <div class="axis"><span>2015</span><span>2016</span><span>2017</span><span>2018</span><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
+      <div class="row"><div class="bar b-res" style="grid-column:1/6">연구과제 6건 · 장치 설계·제작·실험</div></div>
+      <div class="row"><div class="bar b-edu" style="grid-column:4/6">석사 2018.03–2020.02</div><div class="bar b-scm" style="grid-column:6/8">비에이에너지 SCM 대리</div></div>
+      <div class="row"><div class="bar b-rd" style="grid-column:8/12">이노셉 기업부설연구소 연구원 · 설계·해석·조립</div><div class="bar b-dev" style="grid-column:12/13">피지컬 AI</div></div>
+    </div>
+    <p class="legend">2026.07 – 2027.01: 자율주행·서비스 협동로봇 개발자 과정(라이다·뎁스카메라) — Python·Django·ROS 2, 팀 프로젝트 3건, AX 로봇 연동 팀장</p>
+  </div>
+
+  <div class="sec">
+    <h2>기술 스펙 <small>●●● 실무 여러 해 · ●●○ 프로젝트 적용 · ●○○ 학습 중</small></h2>
+    <div class="skills">
+      <div class="sk"><span class="name">3D CAD 설계</span><span class="tools">CATIA V5, Siemens NX</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      <div class="sk"><span class="name">ROS 2 로봇</span><span class="tools">Humble, 토픽·서비스, rosbridge</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+      <div class="sk"><span class="name">CAE 해석</span><span class="tools">Simcenter 3D, Ansys 구조·열·유동</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      <div class="sk"><span class="name">Python</span><span class="tools">Django, Pandas, 자동화 스크립트</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+      <div class="sk"><span class="name">실험·측정</span><span class="tools">실험장치 제작, 광학 측정, 데이터 분석</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      <div class="sk"><span class="name">Linux·서버</span><span class="tools">Docker, AWS EC2·RDS, Nginx</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+      <div class="sk"><span class="name">문서·과제</span><span class="tools">사업계획서, 결과보고서, 특허·논문</span><span class="dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></div>
+      <div class="sk"><span class="name">DB·SQL</span><span class="tools">MariaDB, 테이블 설계·마이그레이션</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+      <div class="sk"><span class="name">ERP·SCM</span><span class="tools">얼마에요, 이카운트, 구매·재고</span><span class="dots"><i class="on"></i><i class="on"></i><i></i></span></div>
+      <div class="sk"><span class="name">음성·AI 연동</span><span class="tools">ASR·TTS·LLM, React</span><span class="dots"><i class="on"></i><i></i><i></i></span></div>
+    </div>
+  </div>
+  <div class="foot"><span>이수한 · 로봇·제조 직무 이력서</span><span>1 / 5</span></div>
+</section>
+
+<!-- ================= 2장: 경력·연구 ================= -->
+<section class="page">
+  <div class="sec">
+    <h2>경력 <small>총 5년 9개월</small></h2>
+    <div class="job">
+      <div class="meta"><div class="co">이노셉</div><div class="pos">기업부설연구소 · 연구원</div><div class="per">2022.01 – 2025.11</div><span class="pill">3년 11개월</span></div>
+      <div>
+        <p class="intro">광주과학기술원(GIST) 교원창업 의료기기 기업(2021.09 설립). 분리막(멤브레인) 제조 기술로 인공신장기용 혈액여과기, 혈액투석용 정수장치, 배터리 제조용 막을 개발합니다. 설립 넉 달 만에 합류했습니다.</p>
+        <p class="lead">설계 → 해석 → 시제품 → 문서까지, 의료기기 개발의 처음과 끝을 맡았습니다.</p>
+        <ul class="ck">
+          <li><b>설계</b> CATIA·NX로 <b>혈액여과기 하우징</b>, <b>음압병상용 혈액투석기 정수장치</b>, <b>캠핑·군용 빨대형·박스형 정수장치</b>를 설계했습니다.</li>
+          <li><b>해석</b> Ansys Fluent로 혈액투석 필터 모듈의 내부 유동을 해석해 <b>포트 배치 때문에 생기는 역여과</b>를 찾고, 포트 위치를 옮기는 개선안을 제시했습니다.</li>
+          <li><b>시제품</b> 시제품 제작 업체들과 피드백을 주고받으며 진행을 챙기고, 직접 조립해 간섭·조립성을 확인했습니다.</li>
+          <li><b>특허</b> 혈액투석용 중공사막 특허 <b>2건</b>에 공동 발명자로 참여했습니다. (등록 제10-2657950호 · 공개 제10-2025-0089446호)</li>
+          <li><b>시험·문서</b> 투석용 정수장치 생산수의 수질 검증 시험(유량·전기전도도·세균·내독소)을 계획·측정하고, 사업계획서·결과보고서를 썼습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="job">
+      <div class="meta"><div class="co">비에이에너지</div><div class="pos">SCM본부 · 대리</div><div class="per">2020.03 – 2021.12</div><span class="pill">1년 10개월</span></div>
+      <div>
+        <p class="intro">배터리 안전관리 기술로 ESS(에너지저장장치)를 만들고 폐배터리 수거·운송·보관 서비스를 하는 기업. 2020년 한국전력과 합작사 ‘한국에너지데이터’ 설립. 재직 당시 주력은 ESS 함체 제작과 단열재 판매.</p>
+        <p class="lead">ESS 함체에 들어갈 자재를 발주해 받고, 내보내고, 정산하는 흐름을 맡았습니다.</p>
+        <ul class="ck">
+          <li><b>구매·발주</b> ESS 함체 자재와 단열재를 발주하고, 화물차를 수배해 납품 배송을 보냈습니다.</li>
+          <li><b>자재·재고</b> 자재 입출고 내역을 ERP(얼마에요, 이카운트)로 정리해 매달 보고했습니다.</li>
+          <li><b>정산</b> 세금계산서 발행까지 맡아 발주부터 배송·정산까지 한 흐름으로 처리했습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bridge"><b>왜 이 조합이 강점인가</b> — 로봇은 설계가 부품 구매와 양산으로 이어져야 제품이 됩니다. 설계 실무와 SCM 실무를 모두 해 본 신입 엔지니어는 흔하지 않습니다.</div>
+  </div>
+
+  <div class="sec">
+    <h2>연구과제 <small>학부·석사 2015 – 2019 · 조선대학교</small></h2>
+    <table>
+      <thead><tr><th style="width:24mm">기간</th><th style="width:30mm">지원 기관</th><th>과제</th><th style="width:40mm">내 역할</th></tr></thead>
+      <tbody>
+        <tr><td class="y">2019.06–11</td><td class="org">조선대 산학협력단</td><td>KMSL 초소형위성 진동 구조해석</td><td>점화실험장치 설계·제작</td></tr>
+        <tr><td class="y">2019.03–11</td><td class="org">한국연구재단</td><td>연소 과정에서 배출된 미세먼지 입자의 광학특성 연구</td><td>연소 실험장치 제작, 실험</td></tr>
+        <tr class="key"><td class="y">2018.05–2019.11</td><td class="org">한국전력공사</td><td>화력발전소 배출 미세먼지의 광산란 계수·실시간 광학농도 측정 기초 연구</td><td>미분탄 연소 실험, 데이터 분석 → 학위논문</td></tr>
+        <tr class="key"><td class="y">2017.10–2019.08</td><td class="org">한국연구재단<br><span style="font-weight:400;color:var(--sub)">항공우주연구원 관련</span></td><td>마이크로중력 과학미션 수행용 큐브위성(KMSL) 개발 · 조선대·연세대 공동</td><td><b>연소실험모듈(CEM) 담당</b> · 설계·제작·시험</td></tr>
+        <tr><td class="y">2016.10–12</td><td class="org">항공우주연구원</td><td>우주실험을 위한 액적(Droplet) 연소실험 연구</td><td>액적 연소 실험</td></tr>
+        <tr><td class="y">2015.12–2016.11</td><td class="org">한국산학연협회</td><td>열전모듈을 이용한 승용차용 쿨링·히팅 시트 모듈 개발</td><td>실험, 결과보고서 작성</td></tr>
+      </tbody>
+    </table>
+    <div class="trio">
+      <div class="card"><h3>3U 큐브위성 연소실험모듈</h3><dl class="flow"><dt>문제</dt><dd>손바닥 크기 공간에 연소 셀을 넣고 저압 기체를 새지 않게 담아야 함</dd><dt>한 일</dt><dd>CATIA로 위성 조립체·셀 설계. 일체형 → 독립 셀 2개, O-ring 자체 제작, 릴레이 → FET</dd><dt>결과</dt><dd>안전율 1.5↑ 해석, 열사이클·기밀·점화 시험(2018 CDR), 항공우주학회 공저 2건</dd></dl></div>
+      <div class="card"><h3>한전 미분탄 미세먼지</h3><dl class="flow"><dt>문제</dt><dd>발전소 미세먼지를 실시간 측정하려면 입자의 빛 산란 특성을 알아야 함</dd><dt>한 일</dt><dd>미분탄 연소 실험으로 입자를 모아 광학 특성을 측정·분석</dd><dt>결과</dt><dd>학위논문, 특허 등록 「미세먼지 분석장치」(2020), 학회 발표 2건(2019)</dd></dl></div>
+      <div class="card"><h3>JET-A1·등유 확산화염</h3><dl class="flow"><dt>문제</dt><dd>불활성기체로 희석하면 항공유 화염 길이가 어떻게 바뀌는가</dd><dt>한 일</dt><dd>증발 공급장치·동축류 버너 제작, 쉴리렌·초고속 카메라 측정</dd><dt>결과</dt><dd>학회 논문 1저자 2편 (2017 대한기계학회, 2018 화재소방학회지)</dd></dl></div>
+    </div>
+  </div>
+  <div class="foot"><span>이수한 · 경력과 연구과제</span><span>2 / 5</span></div>
+</section>
+
+<!-- ================= 갤러리: 직접 만든 것 ================= -->
+<section class="page">
+  <h2>작업물 한눈에 <small>직접 설계·제작·시험한 것들</small></h2>
+  <div class="gal">
+    <figure class="tall"><div class="ph"><img src="img/cubesat_assembly.jpg" alt="3U 큐브위성 CAD 조립체"></div><figcaption><span class="tag">CATIA · 2018</span><b>3U 큐브위성 KMSL 조립체</b>구조체·탑재체·보드를 한 조립체로 맞춰 간섭을 확인</figcaption></figure>
+    <figure class="wide"><div class="ph"><img src="img/cubesat_cem.jpg" alt="연소실험모듈 셀 CAD"></div><figcaption><span class="tag">CATIA · 2018</span><b>연소실험모듈(CEM) 셀</b>마이크로중력 점화·화염 실험용 셀. 일체형에서 독립 셀 2개로 바꿔 기밀 확보</figcaption></figure>
+    <figure><div class="ph"><img src="img/burner_system.jpg" alt="동축류 버너 실험 계통도"></div><figcaption><span class="tag">계통 설계 · 2018</span><b>JET-A1 확산화염 실험 계통</b>증발기·MFC·가스 히터·쉴리렌·초고속 카메라</figcaption></figure>
+    <figure><div class="ph"><img src="img/burner_section.jpg" alt="동축류 버너 단면 도면"></div><figcaption><span class="tag">도면 · 2018</span><b>동축류 확산버너 단면</b>SUS 튜브 이중관 구조, 1저자 논문 2편의 실험 장치</figcaption></figure>
+    <figure><div class="ph"><img src="img/seat_module.jpg" alt="열전 냉온 시트 모듈 설계"></div><figcaption><span class="tag">3D 설계 · 2017</span><b>열전 냉온 시트 모듈</b>팬·열전모듈·덕트 배치와 공기 흐름</figcaption></figure>
+    <figure><div class="ph"><img src="img/seat_test.jpg" alt="시트 모듈 성능 시험"></div><figcaption><span class="tag">시험 · 2018</span><b>시트 모듈 성능 시험</b>전력계·열화상·소음계로 냉풍·온풍·소비전력 측정</figcaption></figure>
+    <figure><div class="ph"><img src="img/optical_setup.jpg" alt="광학 측정 실험 셋업"></div><figcaption><span class="tag">실험 · 2017</span><b>광학 측정 셋업</b>광학 테이블 위 유량·광검출 계통을 직접 구성</figcaption></figure>
+    <figure><div class="ph"><img src="img/poster.jpg" alt="학회 포스터 발표"></div><figcaption><span class="tag">발표 · 2016.11</span><b>학회 포스터 발표</b>고 산소환경에서 불활성기체 치환이 확산 화염전파에 미치는 영향</figcaption></figure>
+    <div class="pat">
+      <div class="pat-h"><b>특허 3건 · 공동 발명자</b><span>KIPRIS 대표도면</span></div>
+      <div class="pat-row">
+        <figure><div class="pi"><img src="img/patent_finedust.jpg" alt="미세먼지 분석장치 대표도면"></div><figcaption><b>미세먼지 분석장치</b>등록 10-2147627 · 2020<br>한국전력공사·조선대</figcaption></figure>
+        <figure><div class="pi"><img src="img/patent_dialysis.jpg" alt="혈액투석용 이중층 중공사막 대표도면"></div><figcaption><b>혈액투석용 이중층 중공사막</b>등록 10-2657950 · 2024<br>이노셉</figcaption></figure>
+        <figure><div class="pi"><img src="img/patent_interface.jpg" alt="계면 특성 제어 중공사 분리막 대표도면"></div><figcaption><b>계면 특성 제어 중공사 분리막</b>공개 10-2025-0089446 · 2025<br>이노셉</figcaption></figure>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>이수한 · 작업물</span><span>3 / 5</span></div>
+</section>
+
+<!-- ================= 3장: 프로젝트·학력 ================= -->
+<section class="page">
+  <div class="sec">
+    <h2>프로젝트 <small>자율주행·협동로봇 개발자 과정 2026.07 – 2027.01</small></h2>
+    <div class="proj feat">
+      <div class="top"><h3>AX 로봇 연동 · 팀장</h3><span class="when">2026.11.23 – 진행 중</span></div>
+      <div class="chips"><span>ROS 2 Humble</span><span>Raspberry Pi</span><span>Docker</span><span>rosbridge</span><span>Python</span><span>ASR·TTS·LLM</span></div>
+      <ul class="ck">
+        <li>로봇의 Docker 개발환경에 접속해 <b>바퀴 이동·로봇팔 서보·라이다·카메라·IMU·배터리</b>를 ROS 2 토픽과 서비스로 하나씩 확인했습니다.</li>
+        <li>rosbridge로 <b>PC 제어 패널</b>을 만들어 게임패드 조작, 카메라 영상, AI 음성 대화, 팔 위치 읽기를 실제 로봇에서 확인했습니다.</li>
+        <li>팀장으로 접속 방법·진행 상황·다음 기능 계획을 정리해 팀에 공유했습니다.</li>
+      </ul>
+      <div class="fix">
+        <div><b>바퀴가 안 움직임</b>명령 코드보다 먼저 모터 보드 노드 상태를 확인 → 꺼진 노드를 다시 실행</div>
+        <div><b>로봇팔이 안 움직임</b>현재 서보 위치를 읽어 잠금·홈 자세·가동 범위를 실제 자세에 맞춤</div>
+        <div><b>카메라가 안 보임</b>압축 영상 노드가 꺼져 있음 → 켜기 버튼 추가, 가벼운 토픽을 기본으로</div>
+        <div><b>AI 답이 안 옴</b>예전 rosbridge가 포트를 잡고 있음 → 프로세스 정리 후 복구</div>
+      </div>
+    </div>
+    <div class="proj">
+      <div class="top"><h3>TRIPA · 여행 일정 추천 웹 서비스</h3><span class="when">1차 팀장 · 개선 2026.10.26 – 11.23</span></div>
+      <div class="chips"><span>Django</span><span>MariaDB</span><span>AWS EC2·RDS</span><span>Nginx</span><span>임베딩 검색</span><span>Streamlit</span></div>
+      <ul class="ck">
+        <li>1차 제작 팀장으로 일정 관리·지도 API 연동·배포를 맡았고, 개선 단계에서 <b>리뷰 기반 추천과 서버</b>를 맡았습니다.</li>
+        <li>리뷰 키워드 요약과 임베딩 검색을 추천 점수에 연결했습니다.</li>
+        <li>AWS 배포·DB 자동 백업·운영 대시보드를 만들고, nginx 압축으로 스타일 파일 전송량을 <b>160KB → 32KB</b>로 줄였습니다.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec">
+    <h2>논문 · 학회 발표 <small>1저자 3편 · 국제 학회 영문 발표 · 공저 5편</small></h2>
+    <dl class="kv pub" style="grid-template-columns:20mm 1fr">
+      <dt>2018.12</dt><dd><b>등유-산소 층류 확산화염의 길이 변화 특성에 관한 실험적 연구</b> · 한국화재소방학회 논문지 32(6) · <b>1저자</b></dd>
+      <dt>2019.11</dt><dd><b>미분탄의 연소과정에서 발생한 미세먼지 입자의 광학특성</b> · 한국연소학회 KOSCO Symposium · <b>1저자</b></dd>
+      <dt>2018.10</dt><dd><b>Influences of Inert Gas Substitution on Flame Length of Laminar Diffusion Flame in Coaxial Burner</b> · ICEDA 2018 (Int'l Conf. on Engineering Design and Analysis) · <b>영문 구두 발표</b></dd>
+      <dt>2017.11</dt><dd><b>질소와 헬륨으로 희석된 Jet A1 동축류 확산 화염 길이에 관한 실험적 연구</b> · 대한기계학회 학술대회 · <b>1저자</b></dd>
+      <dt>공저</dt><dd class="co">큐브위성 시스템설계·전력계 예비설계(한국항공우주학회 2018, 2편) · 황 함유 연료 미세먼지 광학특성, 상변화물질 조핵제(한국에너지학회 2018, 2편) · 미세먼지 라만 스펙트럼 분석(한국기계가공학회 2019) · 해양환경안전학회 구두·포스터(2019)</dd>
+    </dl>
+  </div>
+  <div class="sec twocol">
+    <div>
+      <h2>학력</h2>
+      <dl class="kv">
+        <dt>2018–2020</dt><dd><b>조선대학교 대학원 석사</b><br>기계시스템·미래자동차공학과 · 학점 4.4 / 4.5<br>논문: 미분탄 연소 시 발생하는 미세먼지 입자의 광학특성</dd>
+        <dt>~2018</dt><dd><b>조선대학교 학사</b> · 기계시스템공학과</dd>
+        <dt>2026.07–<br>2027.01</dt><dd><b>[로봇] AI 영상기법을 활용한 실용적인 산업화 자율주행, 서비스 협동로봇 개발자 과정</b><br>라이다·뎁스카메라 · Python·Django·AI·ROS 2, 팀 프로젝트 3건</dd>
+      </dl>
+    </div>
+    <div>
+      <h2>특허 · 자격 · 병역</h2>
+      <dl class="kv">
+        <dt>2020.08</dt><dd><b>특허 등록 제10-2147627호</b> · 미세먼지 분석장치 (한국전력공사·조선대, 공동 발명자)</dd>
+        <dt>2024.04</dt><dd><b>특허 등록 제10-2657950호</b> · 혈액투석용 이중층 중공사막 및 이의 제조방법 (공동 발명자)</dd>
+        <dt>2025.06</dt><dd><b>특허 공개 제10-2025-0089446호</b> · 계면 특성이 제어된 중공사 분리막 및 이의 제조방법 (공동 발명자)</dd>
+        <dt>2016.01</dt><dd><b>CATIA V5R18 Part Design Specialist</b> · Dassault Systèmes</dd>
+        <dt>2016.02</dt><dd><b>CATIA V5R18 Surface Design Specialist</b> · Dassault Systèmes</dd>
+        <dt>2018.12</dt><dd><b>1종 보통 운전면허</b></dd>
+        <dt>병역</dt><dd><b>육군 병장 만기전역</b> · 2013.02 – 2014.11</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="foot"><span>화면·영상·코드는 포트폴리오 사이트와 GitHub에서 볼 수 있습니다.</span><span>4 / 5</span></div>
+</section>
+
+<!-- ================= 4장: 자기소개서 ================= -->
+<section class="page">
+  <h2>자기소개서</h2>
+  <div class="essay">
+    <div><div class="q">01 · 성장 환경</div><div class="qt">도면을 보고<br>만들던 아이</div></div>
+    <div>
+      <p class="hook">출력한 도면으로 모형을 만들고, 프라모델을 조립하며 완성된 모습을 머릿속에 먼저 그렸습니다.</p>
+      <p>로봇 학원에서는 기본 키트로 직접 만든 로봇으로 육군참모총장배 전국로봇경진대회에 참가했고, 다른 팀을 이기며 공학도가 되겠다고 마음먹었습니다.</p>
+      <p>그 습관은 석사 때 큐브위성 구조체를 설계하며 부품 간섭을 미리 막는 데 그대로 쓰였습니다. 이제는 어릴 때 만들던 로봇을 코드로 움직이는 단계까지 왔습니다.</p>
+    </div>
+  </div>
+  <div class="essay">
+    <div><div class="q">02 · 성격</div><div class="qt">꼼꼼함으로<br>원인을 찾는다</div></div>
+    <div class="pros">
+      <div class="p"><b>장점 · 끝까지 파고드는 꼼꼼함</b>조립에 불편한 형상을 찾아 고치고, 로봇 프로젝트에서는 안 되는 기능을 노드 하나씩 나눠 원인을 찾았습니다.</div>
+      <div class="m"><b>단점 · 낯선 자리의 발표 긴장</b>석사 첫 학회 발표에서 실수했지만, 발표를 여러 번 맡아 연습을 반복했습니다. 지금은 팀장으로 발표와 진행 공유를 맡습니다.</div>
+    </div>
+  </div>
+  <div class="essay">
+    <div><div class="q">03 · 전환 계기</div><div class="qt">왜 지금<br>피지컬 AI인가</div></div>
+    <div>
+      <p class="hook">로봇·제조 기업의 공고는 이제 기구 설계자에게도 AI와 소프트웨어를 이해하는 능력을 요구합니다.</p>
+      <p>이노셉에서 4년 가까이 의료기기와 정수장치를 설계한 뒤, 설계 경험을 더 넓게 쓸 수 있는 다음 자리를 찾았습니다. 공고를 살펴보니 로봇이 스스로 보고 움직이는 피지컬 AI가 산업의 큰 흐름이 되어 있었습니다.</p>
+      <p>장치를 설계하는 사람이 그 장치를 움직이는 소프트웨어까지 알면 더 큰 역할을 맡을 수 있다고 판단해 자율주행·협동로봇 개발자 과정(2026.07 – 2027.01)에 들어갔습니다. Python·웹 서비스부터 ROS 2 로봇 연동까지 배우며, 설계 경력 위에 제어 역량을 더하고 있습니다.</p>
+    </div>
+  </div>
+  <div class="essay">
+    <div><div class="q">04 · 입사 후 포부</div><div class="qt">기구·제어·양산을<br>잇는 엔지니어</div></div>
+    <div>
+      <div class="steps">
+        <div><b>첫 6개월</b><strong>제품을 익힌다</strong>구조·부품·시험 방법을 익히고 시험 장비·데이터 정리처럼 바로 도움이 되는 일부터</div>
+        <div><b>1 – 2년</b><strong>설계와 시험을 잇는다</strong>설계 검토와 시험·평가를 맡아 시험 결과가 설계로 돌아오는 간격을 줄임</div>
+        <div><b>3년 이후</b><strong>양산까지 본다</strong>기구·제어·양산을 함께 아는 엔지니어로 신제품이 구매·양산까지 늦지 않게</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>이수한 · magnetgit@gmail.com</span><span>5 / 5</span></div>
+</section>
+<script>
+(function(){function f(){var w=document.documentElement.clientWidth,z=Math.min(1,(w-8)/820);document.querySelectorAll('.page').forEach(function(p){p.style.zoom=z<1?z:''});}
+if(!window.matchMedia('print').matches){f();addEventListener('resize',f);}})();
+</script>
+</body>
+</html>
