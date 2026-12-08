@@ -1,5 +1,5 @@
 (() => {
- const detailIds = ['tripa-update','tripa-process','tripa-video','game-guide','cloud-tripa','pcbang','yacht-dice-lounge'];
+ const detailIds = ['ax-robot','tripa-update','tripa-process','tripa-video','game-guide','cloud-tripa','pcbang','yacht-dice-lounge'];
  // Hosting also serves this document at the canonical /projects URL.
  const isArchive = document.querySelector('.archive-top') !== null;
  const reveal = () => {
